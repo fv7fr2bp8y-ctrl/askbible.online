@@ -14,7 +14,7 @@ export default defineConfig(() => {
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'logo.svg', 'logo-emblem.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'robots.txt'],
+      includeAssets: ['favicon.svg', 'logo.svg', 'logo-emblem.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'robots.txt', 'analytics.js'],
       manifest: {
         id: '/',
         name: 'Pregúntale a la Biblia',
