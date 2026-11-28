@@ -2,6 +2,16 @@
 // По подразбиране всичко е „denied“: без бисквитки, само анонимни пингове без идентификатор.
 // Изборът на посетителя („Aceptar“ / „Solo necesarias“) се пази в localStorage.
 (function () {
+  // В приложението от Google Play (TWA) Analytics не се зарежда: декларацията за данни в Play не го включва.
+  // TWA се познава по referrer android-app:// при първото отваряне (пази се в sessionStorage) или по display-mode standalone.
+  var twa = false;
+  try {
+    if (document.referrer.indexOf('android-app://') === 0) sessionStorage.setItem('ab-twa', '1');
+    twa = sessionStorage.getItem('ab-twa') === '1';
+  } catch (e) { /* ignore */ }
+  if (!twa && window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) twa = true;
+  if (twa) return;
+
   var ID = 'G-FH4SG460BK';
   var KEY = 'ab-consent';
   window.dataLayer = window.dataLayer || [];
